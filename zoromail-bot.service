@@ -1,0 +1,20 @@
+[Unit]
+Description=ZoroMail Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust WorkingDirectory to where you uploaded the project on your server
+WorkingDirectory=/www/wwwroot/zoromail_bot
+# Use the virtualenv python (created during setup)
+ExecStart=/www/wwwroot/zoromail_bot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+# Run as the aaPanel web user (commonly "www")
+User=www
+Group=www
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
